@@ -1,0 +1,401 @@
+/* -*- coding: utf-8 -*- */
+/* grade.css */
+/* Стилі для сторінки оцінок. Уніфіковано під світлий біло-блакитний бренд-дизайн та оптимізовано для великого масштабу. */
+/* Усі коментарі написані українською мовою. */
+
+/* Панель оцінок */
+.grades-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Картка статистики */
+.card-grades-stats {
+    border-left: 6px solid var(--clr-blue);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; /* Збільшено проміжки між блоками */
+    margin-top: 1.25rem;
+}
+
+.stat-item {
+    background-color: rgba(12, 131, 196, 0.03);
+    border: 1px solid rgba(12, 131, 196, 0.12);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.25rem; /* Збільшено внутрішню висоту блоку */
+    text-align: center;
+    box-shadow: inset 0 2px 4px rgba(12, 131, 196, 0.02);
+}
+
+.stat-num {
+    display: block;
+    font-size: 2.6rem; /* Значно збільшено масштаб відображення цифр */
+    font-weight: 700;
+    color: var(--clr-blue);
+    text-shadow: 0 2px 4px rgba(12, 131, 196, 0.1);
+}
+
+.stat-desc {
+    font-size: 0.9rem; /* Збільшено масштаб підпису */
+    color: var(--clr-grey);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.5rem;
+}
+
+/* Макет електронного журналу оцінок (Редизайн) */
+.grades-layout-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+/* Ліва панель предметів */
+.subjects-sidebar {
+    width: 30%;
+    flex: 0 0 30%;
+    border-left: 6px solid var(--clr-light-blue);
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+
+.subjects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.subject-tab {
+    width: 100%;
+    padding: 1.1rem 1.25rem;
+    background-color: rgba(12, 131, 196, 0.03);
+    border: 1px solid rgba(12, 131, 196, 0.12);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--clr-text-secondary);
+    transition: var(--transition);
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.subject-tab:hover {
+    background-color: rgba(12, 131, 196, 0.08);
+    border-color: var(--clr-light-blue);
+    color: var(--clr-indigo);
+    transform: translateX(5px);
+}
+
+.subject-tab.active {
+    background-color: var(--clr-indigo);
+    border-color: var(--clr-indigo);
+    color: var(--clr-white);
+    box-shadow: 0 6px 15px rgba(33, 24, 125, 0.22);
+}
+
+.tab-badge {
+    background-color: var(--clr-light-blue);
+    color: var(--clr-white);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.subject-tab.active .tab-badge {
+    background-color: var(--clr-white);
+    color: var(--clr-indigo);
+}
+
+/* Права колонка */
+.subject-details-wrapper {
+    width: calc(70% - 24px);
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+/* Картки статистики */
+.subject-stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 100%;
+}
+
+.subject-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.25rem;
+    min-height: 90px;
+    border-left: 4px solid var(--clr-light-blue);
+    box-shadow: 0 4px 12px var(--clr-shadow);
+}
+
+.subject-stat-card:first-child {
+    border-left: 4px solid var(--clr-blue);
+}
+
+.sub-stat-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--clr-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.sub-stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    line-height: 1.2;
+}
+
+/* Картка з заняттями та ДЗ */
+.subject-lessons-card {
+    border-left: 6px solid var(--clr-blue);
+}
+
+/* Таймлайн */
+.timeline-container {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background-color: rgba(12, 131, 196, 0.15);
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -29px;
+    top: 8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--clr-white);
+    border: 3px solid var(--clr-light-blue);
+    z-index: 1;
+    transition: var(--transition);
+}
+
+.timeline-item:hover::before {
+    background-color: var(--clr-indigo);
+    border-color: var(--clr-indigo);
+    transform: scale(1.2);
+}
+
+.timeline-date {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--clr-blue);
+    background-color: rgba(12, 131, 196, 0.06);
+    padding: 3px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(12, 131, 196, 0.1);
+    align-self: flex-start;
+}
+
+.timeline-content {
+    background-color: rgba(12, 131, 196, 0.02);
+    border: 1px solid rgba(12, 131, 196, 0.06);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    transition: var(--transition);
+}
+
+.timeline-content:hover {
+    background-color: rgba(12, 131, 196, 0.04);
+    border-color: var(--clr-light-blue);
+    box-shadow: 0 4px 12px rgba(12, 131, 196, 0.05);
+}
+
+.timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.lesson-type {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--clr-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.homework-box {
+    background-color: var(--clr-white);
+    border: 1px dashed rgba(12, 131, 196, 0.18);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+}
+
+.homework-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--clr-light-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.25rem;
+}
+
+.homework-text {
+    font-size: 0.95rem;
+    color: var(--clr-text-primary);
+    line-height: 1.4;
+}
+
+.no-homework {
+    font-style: italic;
+    color: var(--clr-grey);
+}
+
+/* Оцінки-бейджі */
+.grade-badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Збільшено відстані між оцінками */
+}
+
+.grade-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px; /* Збільшено розмір кружка оцінки */
+    height: 38px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 1.1rem; /* Збільшено */
+    box-shadow: 0 2px 4px rgba(12, 131, 196, 0.15);
+    cursor: default;
+    transition: var(--transition);
+}
+
+.grade-badge:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 8px rgba(12, 131, 196, 0.25);
+}
+
+/* Кольори оцінок */
+.grade-5 {
+    background-color: #c6f6d5;
+    color: #22543d;
+    border: 1px solid #38a169;
+}
+
+.grade-4 {
+    background-color: #bee3f8;
+    color: #2a4365;
+    border: 1px solid #4299e1;
+}
+
+.grade-3 {
+    background-color: #feebc8;
+    color: #744210;
+    border: 1px solid #dd6b20;
+}
+
+.grade-2 {
+    background-color: #fed7d7;
+    color: #742a2a;
+    border: 1px solid #e53e3e;
+}
+
+.loading-text {
+    font-style: italic;
+    color: var(--clr-grey);
+    text-align: center;
+    padding: 2.5rem;
+}
+
+/* Адаптивність масштабування для невеликих екранів */
+@media (max-width: 900px) {
+    .grades-layout-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    .subjects-sidebar, .subject-details-wrapper {
+        width: 100%;
+        flex: none;
+    }
+    .subject-stats-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    .subject-stat-card {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+    .stat-item {
+        padding: 1.25rem;
+    }
+    .grade-badge {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Homework Footer & Author Style (matching Teacher panel styling) */
+.hw-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--clr-grey);
+    border-top: 1px dashed rgba(12, 131, 196, 0.18);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.hw-teacher-name {
+    font-weight: 600;
+    color: var(--clr-text-secondary);
+}

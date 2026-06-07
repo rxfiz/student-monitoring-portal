@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- -*- coding: utf-8 -*- -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Форма для подачі заяви про причину пропуску занять у КФКЗ.">
+    <title>Пояснення пропуску - Система контролю успішності КФКЗ</title>
+    <!-- Спільні стилі проєкту -->
+    <link rel="stylesheet" href="static/css/common.css?v=3.0">
+    <!-- Стилі цієї сторінки -->
+    <link rel="stylesheet" href="static/css/absence_form.css?v=3.0">
+</head>
+<body class="theme-glassmorphism">
+    <div class="app-container">
+
+        <!-- ====== ШАПКА ====== -->
+        <header class="main-header">
+            <div class="header-actions">
+                <div class="profile-circle" id="profile-trigger" title="Перейти на сайт коледжу">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="notifications-trigger" id="notif-trigger" title="Сповіщення">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                    </svg>
+                    <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header">
+                            <h4>Сповіщення</h4>
+                            <span class="notif-read-all" id="notif-read-all">Прочитати всі</span>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <div class="notif-empty">Завантаження...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навігаційне меню — активна сторінка «Відвідуваність» -->
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item">Головна</a>
+                <a href="news.html" class="nav-item">Новини</a>
+                <a href="grade.html" class="nav-item">Оцінки</a>
+                <a href="attendance.html" class="nav-item active">Відвідуваність</a>
+                <a href="schedule.html" class="nav-item">Розклад</a>
+            </nav>
+        </header>
+
+        <!-- ====== ОСНОВНА ЧАСТИНА ====== -->
+        <main>
+            <!-- Кнопка повернення назад -->
+            <a href="attendance.html" class="back-link" id="back-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Повернутись до відвідуваності
+            </a>
+
+            <h1 class="page-title">Пояснення пропуску</h1>
+
+            <!-- Двоколонковий макет: форма + бокова панель -->
+            <div class="absence-layout">
+
+                <!-- ====== ОСНОВНА КАРТКА ФОРМИ ====== -->
+                <div class="glass-card form-card">
+                    <div class="form-card-header">
+                        <div class="form-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="form-card-title">Заява про причину пропуску</h2>
+                            <p class="form-card-subtitle">Заповніть форму — ваша заява буде відправлена куратору та відповідному викладачу.</p>
+                        </div>
+                    </div>
+
+                    <!-- Форма заяви -->
+                    <form id="absence-form" class="absence-form" novalidate>
+
+                        <!-- Поле 1: Дата пропуску -->
+                        <div class="form-group">
+                            <label class="form-label" for="absence-date">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8"  y1="2" x2="8"  y2="6"/>
+                                    <line x1="3"  y1="10" x2="21" y2="10"/>
+                                </svg>
+                                Дата пропуску
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                id="absence-date"
+                                name="absence_date"
+                                class="form-input"
+                                required
+                                aria-required="true"
+                            >
+                            <span class="form-hint">Оберіть дату, коли відбувся або відбудеться пропуск</span>
+                        </div>
+
+                        <!-- Поле 2: Причина пропуску (випадаючий список) -->
+                        <div class="form-group">
+                            <label class="form-label" for="absence-reason">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="8" x2="12" y2="12"/>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                                </svg>
+                                Причина пропуску
+                                <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="select-wrapper">
+                                <select
+                                    id="absence-reason"
+                                    name="absence_reason"
+                                    class="form-select"
+                                    required
+                                    aria-required="true"
+                                >
+                                    <option value="" disabled selected>Оберіть причину...</option>
+                                    <option value="illness">🤒 Хвороба</option>
+                                    <option value="family">👨‍👩‍👧 Сімейні обставини</option>
+                                    <option value="other">📌 Інше</option>
+                                </select>
+                                <!-- Іконка стрілки для select -->
+                                <svg class="select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Поле 3: Детальний опис -->
+                        <div class="form-group">
+                            <label class="form-label" for="absence-description">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M4 6h16M4 12h16M4 18h7"/>
+                                </svg>
+                                Детальний опис
+                            </label>
+                            <textarea
+                                id="absence-description"
+                                name="absence_description"
+                                class="form-textarea"
+                                rows="4"
+                                placeholder="Коротко опишіть обставини пропуску (необов'язково, але допоможе куратору швидше розглянути заяву)..."
+                                maxlength="1000"
+                                aria-describedby="desc-counter"
+                            ></textarea>
+                            <div class="textarea-footer">
+                                <span class="form-hint">Максимум 1000 символів</span>
+                                <span class="char-counter" id="desc-counter">0 / 1000</span>
+                            </div>
+                        </div>
+
+                        <!-- Поле 4: Завантаження документа / довідки -->
+                        <div class="form-group">
+                            <label class="form-label" for="absence-document">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/>
+                                </svg>
+                                Підтверджуючий документ
+                            </label>
+                            <!-- Кастомна зона завантаження файлу -->
+                            <label class="file-drop-zone" for="absence-document" id="file-drop-zone">
+                                <input
+                                    type="file"
+                                    id="absence-document"
+                                    name="absence_document"
+                                    class="file-input-hidden"
+                                    accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+                                    aria-describedby="file-hint"
+                                >
+                                <div class="file-drop-content" id="file-drop-content">
+                                    <svg class="file-drop-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
+                                    <span class="file-drop-text">Натисніть або перетягніть файл сюди</span>
+                                    <span class="file-drop-hint" id="file-hint">PDF, JPG, PNG, DOC — до 10 МБ</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Роздільник -->
+                        <div class="form-divider"></div>
+
+                        <!-- Кнопки дій -->
+                        <div class="form-actions">
+                            <a href="attendance.html" class="btn-cancel">Скасувати</a>
+                            <button type="submit" class="btn-submit" id="btn-submit">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Відправити заяву
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ====== БОКОВА ПАНЕЛЬ: ІНФО ====== -->
+                <aside class="form-sidebar">
+
+                    <!-- Картка інструкції -->
+                    <div class="glass-card sidebar-card">
+                        <h3 class="sidebar-card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            Як це працює
+                        </h3>
+                        <ol class="how-it-works-list">
+                            <li>
+                                <span class="step-num">1</span>
+                                <span>Заповніть дату та причину пропуску</span>
+                            </li>
+                            <li>
+                                <span class="step-num">2</span>
+                                <span>За потреби прикріпіть документ (довідку)</span>
+                            </li>
+                            <li>
+                                <span class="step-num">3</span>
+                                <span>Натисніть «Відправити заяву»</span>
+                            </li>
+                            <li>
+                                <span class="step-num">4</span>
+                                <span>Куратор отримає повідомлення та розгляне заяву</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Картка допустимих форматів -->
+                    <div class="glass-card sidebar-card">
+                        <h3 class="sidebar-card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Допустимі документи
+                        </h3>
+                        <ul class="docs-list">
+                            <li>
+                                <span class="doc-badge pdf">PDF</span>
+                                Медична довідка / висновок
+                            </li>
+                            <li>
+                                <span class="doc-badge img">JPG / PNG</span>
+                                Фото документа
+                            </li>
+                            <li>
+                                <span class="doc-badge doc">DOC</span>
+                                Офіційне підтвердження
+                            </li>
+                        </ul>
+                        <p class="sidebar-note">Максимальний розмір файлу: <strong>10 МБ</strong></p>
+                    </div>
+
+                    <!-- Контактна картка -->
+                    <div class="glass-card sidebar-card sidebar-contact">
+                        <h3 class="sidebar-card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                            Куратор групи
+                        </h3>
+                        <p class="contact-name">Коваленко Д.П.</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- ====== ПІДВАЛ ====== -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Київський фаховий коледж зв'язку. Дипломний проект студента КСМ.</p>
+        </footer>
+    </div>
+
+    <!-- Підключення скриптів -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/absence_form.js"></script>
+</body>
+</html>

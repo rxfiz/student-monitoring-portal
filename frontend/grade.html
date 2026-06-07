@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<!-- -*- coding: utf-8 -*- -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оцінки - Система контролю успішності КФКЗ</title>
+    <!-- Підключення спільних стилів -->
+    <link rel="stylesheet" href="static/css/common.css">
+    <!-- Підключення стилів сторінки оцінок -->
+    <link rel="stylesheet" href="static/css/grade.css">
+</head>
+<body class="theme-corporate-blue">
+    <div class="app-container">
+        <!-- Шапка сторінки (глобальні елементи UI) -->
+        <header class="main-header">
+            <!-- Зображення профілю, клік веде на сайт коледжу -->
+            <div class="header-actions">
+                <div class="profile-circle" id="profile-trigger" title="Перейти на сайт коледжу">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="notifications-trigger" id="notif-trigger" title="Сповіщення">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                    </svg>
+                    <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header">
+                            <h4>Сповіщення</h4>
+                            <span class="notif-read-all" id="notif-read-all">Прочитати всі</span>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <div class="notif-empty">Завантаження...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Навігаційне меню (права частина) -->
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item">Головна</a>
+                <a href="news.html" class="nav-item">Новини</a>
+                <a href="grade.html" class="nav-item">Оцінки</a>
+                <a href="attendance.html" class="nav-item">Відвідуваність</a>
+                <a href="schedule.html" class="nav-item">Розклад</a>
+            </nav>
+        </header>
+
+        <!-- Основна частина сторінки -->
+        <main>
+            <!-- Заголовок сторінки згідно з макетом Miro -->
+            <h1 class="page-title">Оцінки</h1>
+
+            <div class="grades-dashboard">
+                <!-- Картка загальної статистики -->
+                <div class="dashboard-card card-grades-stats">
+                    <h3>Загальна статистика успішності</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num" id="gpa-value">0.00</span>
+                            <span class="stat-desc">Середній бал</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="total-grades-count">0</span>
+                            <span class="stat-desc">Отримано оцінок</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="excellent-count">0</span>
+                            <span class="stat-desc">Оцінок «Відмінно»</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок електронного журналу оцінок (Редизайн) -->
+                <div class="grades-layout-container">
+                    <!-- Ліва колонка: Список предметів -->
+                    <div class="dashboard-card subjects-sidebar">
+                        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                            <h3 style="margin:0;">Дисципліни</h3>
+                            <div id="subject-group-filter" style="display: none; background: #f1f5f9; border-radius: 20px; padding: 3px; display: flex; gap: 2px;">
+                                <button id="btn-filter-current" onclick="window.setSubjectFilter('current')" style="border:none; border-radius:18px; padding: 5px 12px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; background: var(--clr-indigo); color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">Поточні</button>
+                                <button id="btn-filter-all" onclick="window.setSubjectFilter('all')" style="border:none; border-radius:18px; padding: 5px 12px; font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; background: transparent; color: #64748b;">Всі</button>
+                            </div>
+                        </div>
+                        <div class="subjects-list" id="subjects-tabs-list">
+                            <div class="loading-text">Завантаження предметів...</div>
+                        </div>
+                    </div>
+
+                    <!-- Права колонка: Деталі предмета, статистика та ДЗ -->
+                    <div class="subject-details-wrapper">
+                        <!-- Верхній ряд: 4 картки статистики предмета -->
+                        <div class="subject-stats-row">
+                            <div class="dashboard-card subject-stat-card">
+                                <span class="sub-stat-title">Дисципліна</span>
+                                <span class="sub-stat-value" id="sub-stat-name">—</span>
+                            </div>
+                            <div class="dashboard-card subject-stat-card">
+                                <span class="sub-stat-title">Середній бал</span>
+                                <span class="sub-stat-value" id="sub-stat-avg">—</span>
+                            </div>
+                            <div class="dashboard-card subject-stat-card">
+                                <span class="sub-stat-title">Найвища оцінка</span>
+                                <span class="sub-stat-value" id="sub-stat-max">—</span>
+                            </div>
+                            <div class="dashboard-card subject-stat-card">
+                                <span class="sub-stat-title">Мінімальна оцінка</span>
+                                <span class="sub-stat-value" id="sub-stat-min">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Нижня частина: Заняття та ДЗ за датами -->
+                        <div class="dashboard-card subject-lessons-card">
+                            <h3>Заняття та домашні завдання</h3>
+                            <div class="timeline-container" id="lessons-timeline">
+                                <div class="loading-text">Оберіть предмет зі списку ліворуч для перегляду інформації.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Підвал сторінки -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Київський фаховий коледж зв'язку. Дипломний проект студента КСМ.</p>
+        </footer>
+    </div>
+
+    <!-- Підключення скриптів -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/grade.js"></script>
+</body>
+</html>

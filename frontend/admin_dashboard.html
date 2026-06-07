@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- -*- coding: utf-8 -*- -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель керування - Система контролю успішності КФКЗ</title>
+    <!-- Підключення спільних стилів -->
+    <link rel="stylesheet" href="static/css/common.css">
+    <!-- Підключення стилів для адмін-панелі -->
+    <link rel="stylesheet" href="static/css/admin.css">
+    <!-- Chart.js для аналітики -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="theme-dark-techno">
+    <div class="app-container">
+        <!-- Шапка сторінки (глобальні елементи UI) -->
+        <header class="main-header">
+            <!-- Зображення профілю (круглий плейсхолдер) та інфо -->
+            <div class="profile-info-header profile-wrapper" id="profile-trigger" style="cursor: pointer;">
+                <div class="profile-circle" title="Профіль">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="profile-details-top">
+                    <span id="staff-name">Завантаження...</span>
+                    <span id="staff-role-badge" class="profile-role">Роль</span>
+                </div>
+            </div>
+            
+            <!-- Навігаційне меню (права частина) генерується через JS -->
+            <nav class="nav-menu" id="top-nav">
+                <span class="loading-text">Завантаження меню...</span>
+            </nav>
+        </header>
+
+        <!-- Основна частина сторінки -->
+        <main>
+            <!-- Заголовок сторінки -->
+            <div class="admin-title-row">
+                <h1 class="page-title" id="page-title">Панель керування</h1>
+            </div>
+
+            <!-- Контентна область, в яку рендеряться віджети або форми -->
+            <div id="admin-content">
+                <div class="loading-spinner-container">
+                    <div class="spinner"></div>
+                    <p>Завантаження даних...</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Підвал сторінки -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Київський фаховий коледж зв'язку. Дипломний проект студента КСМ.</p>
+        </footer>
+    </div>
+
+    <!-- Клієнтські скрипти -->
+    <script src="static/js/admin.js?v=4"></script>
+</body>
+</html>

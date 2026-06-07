@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- -*- coding: utf-8 -*- -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новини - Система контролю успішності КФКЗ</title>
+    <!-- Підключення спільних стилів -->
+    <link rel="stylesheet" href="static/css/common.css">
+    <!-- Підключення стилів сторінки новин -->
+    <link rel="stylesheet" href="static/css/news.css?v=2">
+</head>
+<body class="theme-light-clean">
+    <div class="app-container">
+        <!-- Шапка сторінки (глобальні елементи UI) -->
+        <header class="main-header">
+            <!-- Зображення профілю, клік веде на сайт коледжу -->
+            <div class="header-actions">
+                <div class="profile-circle" id="profile-trigger" title="Перейти на сайт коледжу">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="notifications-trigger" id="notif-trigger" title="Сповіщення">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                    </svg>
+                    <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header">
+                            <h4>Сповіщення</h4>
+                            <span class="notif-read-all" id="notif-read-all">Прочитати всі</span>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <div class="notif-empty">Завантаження...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Навігаційне меню (права частина) -->
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item">Головна</a>
+                <a href="news.html" class="nav-item">Новини</a>
+                <a href="grade.html" class="nav-item">Оцінки</a>
+                <a href="attendance.html" class="nav-item">Відвідуваність</a>
+                <a href="schedule.html" class="nav-item">Розклад</a>
+            </nav>
+        </header>
+
+        <!-- Основна частина сторінки -->
+        <main>
+            <!-- Заголовок сторінки згідно з макетом Miro -->
+            <h1 class="page-title">Новини</h1>
+
+            <!-- Великий контейнер для розширеної версії новин згідно Miro -->
+            <div class="news-extended-container" id="news-container">
+            </div>
+        </main>
+
+        <!-- Підвал сторінки -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Київський фаховий коледж зв'язку. Дипломний проект студента КСМ.</p>
+        </footer>
+    </div>
+
+    <!-- Підключення скриптів -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/news.js"></script>
+</body>
+</html>

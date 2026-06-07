@@ -1,0 +1,852 @@
+/* -*- coding: utf-8 -*- */
+/* admin.css (Redesigned) */
+/* Стилі для панелі керування, інтегровані з common.css */
+
+.profile-info-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-details-top {
+    display: flex;
+    flex-direction: column;
+    color: var(--clr-white);
+}
+
+.profile-details-top #staff-name {
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.profile-role {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: var(--clr-light-blue);
+    color: white;
+    margin-top: 2px;
+    display: inline-block;
+    align-self: flex-start;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-role.teacher { background-color: #38a169; }
+.profile-role.manager { background-color: #d69e2e; }
+.profile-role.admin { background-color: #e53e3e; }
+
+.admin-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.admin-title-row .page-title {
+    margin-bottom: 0;
+}
+
+.btn-logout-top {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.btn-logout-top:hover {
+    background-color: #e53e3e;
+    border-color: #e53e3e;
+    box-shadow: 0 4px 12px rgba(229, 62, 62, 0.4);
+}
+
+/* Сітка для статистики */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: var(--clr-card-bg);
+    border: 1px solid var(--clr-card-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 24px var(--clr-shadow);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(12, 131, 196, 0.12);
+    border-color: var(--clr-light-blue);
+}
+
+.stat-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: var(--radius-full);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.stat-icon.blue { background-color: var(--clr-light-blue); }
+.stat-icon.green { background-color: #38a169; }
+.stat-icon.orange { background-color: #d69e2e; }
+
+.stat-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+}
+
+.stat-info h4 {
+    font-size: 0.95rem;
+    color: var(--clr-grey);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.stat-info .stat-value {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    line-height: 1;
+}
+
+/* Загальні контейнери (аналог dashboard-card) */
+.admin-card {
+    background-color: var(--clr-card-bg);
+    border: 1px solid var(--clr-card-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: 0 8px 24px var(--clr-shadow);
+    margin-bottom: 24px;
+}
+
+.admin-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--clr-card-border);
+}
+
+.admin-card-header h3 {
+    color: var(--clr-indigo);
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+/* Форми в адмінці */
+.admin-controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-select, .admin-input {
+    height: 44px;
+    box-sizing: border-box;
+    padding: 10px 15px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    color: var(--clr-text-primary);
+    background-color: #f7fafc;
+    flex: 1;
+    min-width: 200px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.admin-select:focus, .admin-input:focus {
+    border-color: var(--clr-light-blue);
+    box-shadow: 0 0 0 3px rgba(12, 131, 196, 0.15), 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+    background-color: var(--clr-light-blue);
+    color: white;
+    border: none;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-indigo);
+    box-shadow: 0 4px 12px rgba(12, 131, 196, 0.4);
+    transform: translateY(-1px);
+}
+
+/* Таблиці */
+.admin-table-wrapper {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--clr-card-border);
+}
+
+.admin-table th {
+    font-weight: 700;
+    color: var(--clr-indigo);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    background-color: rgba(12, 131, 196, 0.03);
+}
+
+.admin-table tbody tr {
+    transition: var(--transition);
+}
+
+.admin-table tbody tr:hover {
+    background-color: rgba(12, 131, 196, 0.05);
+}
+
+.admin-table td {
+    color: var(--clr-text-secondary);
+    font-weight: 500;
+}
+
+.student-name-cell {
+    font-weight: 600 !important;
+    color: var(--clr-text-primary) !important;
+}
+
+/* Спінер */
+.loading-spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    color: var(--clr-white);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid var(--clr-white);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 15px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Модальне вікно для оцінок */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(26, 43, 76, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--clr-card-bg);
+    border-radius: var(--radius-lg);
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    padding: 30px;
+    transform: scale(0.9);
+    transition: var(--transition);
+}
+
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-header {
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    color: var(--clr-indigo);
+    margin: 0 0 5px 0;
+}
+
+.modal-header p {
+    color: var(--clr-grey);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--clr-text-primary);
+    font-size: 0.9rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--clr-grey);
+    border: 1px solid var(--clr-card-border);
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-main);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    background-color: #f7fafc;
+    color: var(--clr-text-primary);
+}
+
+/* Homework Feed Custom Styling */
+.hw-feed-scroll-container {
+    max-height: 480px;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Styled scrollbar for a premium look */
+.hw-feed-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.hw-feed-scroll-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hw-feed-scroll-container::-webkit-scrollbar-thumb {
+    background-color: var(--clr-card-border);
+    border-radius: 3px;
+}
+
+/* Homework Card Styling */
+.hw-card {
+    background-color: var(--clr-card-bg);
+    border: 1px solid var(--clr-card-border);
+    border-left: 4px solid var(--clr-light-blue) !important;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hw-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.hw-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--clr-card-border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+}
+
+.hw-card-date {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hw-card-text {
+    font-size: 1.05rem;
+    color: var(--clr-text-primary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.hw-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--clr-grey);
+    border-top: 1px dashed var(--clr-card-border);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+.hw-teacher-name {
+    font-weight: 600;
+    color: var(--clr-text-secondary);
+}
+
+.hw-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-edit-hw, .btn-delete-hw {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.btn-edit-hw {
+    background-color: rgba(12, 131, 196, 0.1);
+    color: var(--clr-light-blue);
+    border-color: rgba(12, 131, 196, 0.2);
+}
+
+.btn-edit-hw:hover {
+    background-color: var(--clr-light-blue);
+    color: white;
+}
+
+.btn-delete-hw:hover {
+    background-color: #e53e3e;
+    color: white;
+}
+
+/* ==========================================================================
+   Toast сповіщення
+   ========================================================================== */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--clr-card-bg);
+    color: var(--clr-text-primary);
+    padding: 16px 24px;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-left: 4px solid var(--clr-grey);
+    transform: translateX(120%);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    min-width: 300px;
+}
+
+.toast.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.toast.hide {
+    transform: translateX(120%);
+    opacity: 0;
+}
+
+.toast-success {
+    border-left-color: #38a169;
+}
+
+.toast-success .toast-icon {
+    color: #38a169;
+    background-color: rgba(56, 161, 105, 0.1);
+}
+
+.toast-error {
+    border-left-color: #e53e3e;
+}
+
+.toast-error .toast-icon {
+    color: #e53e3e;
+    background-color: rgba(229, 62, 62, 0.1);
+}
+
+.toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.toast-msg {
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Розділ Заявок на Відсутність
+   ========================================================================== */
+.absence-nav-badge {
+    background-color: #e53e3e;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 8px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.absence-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.absence-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--clr-card-bg);
+    border: 1px solid var(--clr-card-border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.absence-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border-color: rgba(12, 131, 196, 0.3);
+}
+
+.absence-card-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.absence-student-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+}
+
+.absence-meta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.absence-tag {
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.group-tag {
+    background-color: rgba(12, 131, 196, 0.1);
+    color: var(--clr-light-blue);
+}
+
+.date-tag {
+    background-color: rgba(214, 158, 46, 0.1);
+    color: #d69e2e;
+}
+
+.reason-tag {
+    background-color: rgba(56, 161, 105, 0.1);
+    color: #38a169;
+}
+
+.absence-description {
+    background-color: rgba(0, 0, 0, 0.02);
+    padding: 10px 15px;
+    border-radius: 6px;
+    border-left: 3px solid var(--clr-card-border);
+    font-size: 0.95rem;
+    color: var(--clr-text-secondary);
+    font-style: italic;
+    margin-top: 5px;
+}
+
+.absence-file {
+    font-size: 0.85rem;
+    color: var(--clr-light-blue);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.absence-submitted {
+    font-size: 0.8rem;
+    color: var(--clr-grey);
+    margin-top: 6px;
+}
+
+.absence-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-left: 20px;
+    min-width: 140px;
+}
+
+.btn-approve, .btn-reject {
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-approve {
+    background-color: #38a169;
+    color: white;
+}
+
+.btn-approve:hover {
+    background-color: #2f855a;
+    box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+}
+
+.btn-approve:disabled {
+    background-color: #9ae6b4;
+    cursor: not-allowed;
+}
+
+.btn-reject {
+    background-color: transparent;
+    color: #e53e3e;
+    border-color: #e53e3e;
+}
+
+.btn-reject:hover {
+    background-color: #e53e3e;
+    color: white;
+    box-shadow: 0 4px 12px rgba(229, 62, 62, 0.3);
+}
+
+.btn-reject:disabled {
+    border-color: #feb2b2;
+    color: #feb2b2;
+    cursor: not-allowed;
+}
+
+/* Empty State */
+.empty-state-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background-color: var(--clr-card-bg);
+    border: 1px dashed var(--clr-card-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+.empty-state-box h3 {
+    color: var(--clr-indigo);
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.empty-state-box p {
+    color: var(--clr-grey);
+    max-width: 400px;
+}
+
+/* =========================================
+   SCHEDULE BUILDER (КОНСТРУКТОР РОЗКЛАДУ)
+   ========================================= */
+
+.form-select, .form-input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.2s ease;
+    background-color: #f9fafb;
+    appearance: none; /* remove default arrow */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007CB2%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%;
+    background-size: 12px auto;
+    cursor: pointer;
+}
+
+.form-select:focus, .form-input:focus {
+    outline: none;
+    border-color: var(--clr-blue);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.schedule-builder-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 15px;
+    margin-top: 20px;
+    padding-bottom: 10px;
+    min-width: 1200px;
+}
+
+.schedule-day-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    flex: 1;
+    min-width: 280px;
+    border: 1px solid #eaeaea;
+    overflow: hidden;
+}
+
+.schedule-day-header {
+    background: linear-gradient(135deg, var(--clr-indigo), var(--clr-blue));
+    color: #fff;
+    text-align: center;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.schedule-lessons {
+    padding: 10px;
+}
+
+.schedule-lesson-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.schedule-lesson-row:last-child {
+    border-bottom: none;
+}
+
+.lesson-num {
+    background: var(--clr-light-grey);
+    color: var(--clr-indigo);
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: bold;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+.lesson-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.lesson-inputs select,
+.lesson-inputs input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    background-color: #f9fafb;
+}
+
+.lesson-inputs select:focus,
+.lesson-inputs input:focus {
+    outline: none;
+    border-color: var(--clr-blue);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.lesson-inputs select {
+    cursor: pointer;
+}

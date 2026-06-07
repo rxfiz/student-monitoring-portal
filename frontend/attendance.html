@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- -*- coding: utf-8 -*- -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сторінка відвідуваності студента — статистика присутності, графік та форма пояснення пропуску.">
+    <title>Відвідуваність - Система контролю успішності КФКЗ</title>
+    <!-- Підключення спільних стилів проєкту -->
+    <link rel="stylesheet" href="static/css/common.css">
+    <!-- Підключення стилів сторінки відвідуваності -->
+    <link rel="stylesheet" href="static/css/attendance.css">
+    <!-- Бібліотека Chart.js для побудови графіків -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+</head>
+<body class="theme-glassmorphism">
+    <div class="app-container">
+
+        <!-- ====== ШАПКА СТОРІНКИ ====== -->
+        <header class="main-header">
+            <div class="header-actions">
+                <div class="profile-circle" id="profile-trigger" title="Перейти на сайт коледжу">
+                    <div class="avatar-placeholder">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="notifications-trigger" id="notif-trigger" title="Сповіщення">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                    </svg>
+                    <span class="notif-badge" id="notif-badge" style="display:none">0</span>
+                    <div class="notif-dropdown" id="notif-dropdown">
+                        <div class="notif-header">
+                            <h4>Сповіщення</h4>
+                            <span class="notif-read-all" id="notif-read-all">Прочитати всі</span>
+                        </div>
+                        <div class="notif-list" id="notif-list">
+                            <div class="notif-empty">Завантаження...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Навігаційне меню -->
+            <nav class="nav-menu">
+                <a href="home.html" class="nav-item">Головна</a>
+                <a href="news.html" class="nav-item">Новини</a>
+                <a href="grade.html" class="nav-item">Оцінки</a>
+                <a href="attendance.html" class="nav-item active">Відвідуваність</a>
+                <a href="schedule.html" class="nav-item">Розклад</a>
+            </nav>
+        </header>
+
+        <!-- ====== ОСНОВНА ЧАСТИНА СТОРІНКИ ====== -->
+        <main>
+            <h1 class="page-title">Відвідуваність</h1>
+
+            <!-- Верхній рядок: три картки в одну лінію (відповідно до макету) -->
+            <div class="attendance-top-row">
+
+                <!-- Картка 1: Статистика присутності (ліва) -->
+                <div class="glass-card card-stats-summary">
+                    <h3 class="card-label" id="stats-card-title">Статистика присутності</h3>
+
+                    <!-- Великий відсоток присутності -->
+                    <div class="presence-big">
+                        <span class="presence-pct" id="presence-rate">—</span>
+                        <span class="presence-label">Присутність</span>
+                    </div>
+
+                    <!-- Три лічильники пропусків під відсотком -->
+                    <div class="absences-row">
+                        <div class="absence-counter">
+                            <span class="absence-num" id="total-absences">—</span>
+                            <span class="absence-desc">Загалом<br>пропусків</span>
+                        </div>
+                        <div class="absence-divider"></div>
+                        <div class="absence-counter">
+                            <span class="absence-num" id="excused-absences">—</span>
+                            <span class="absence-desc">Поважних<br>пропусків</span>
+                        </div>
+                        <div class="absence-divider"></div>
+                        <div class="absence-counter">
+                            <span class="absence-num" id="unexcused-absences">—</span>
+                            <span class="absence-desc">Без поважної<br>причини</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Картка 2: Вибір дати / фільтр графіка (центральна) -->
+                <div class="glass-card card-date-selector">
+                    <h3 class="card-label">Обрати період</h3>
+
+                    <!-- Кнопки швидкого вибору -->
+                    <div class="quick-filters">
+                        <button class="filter-btn" id="btn-filter-month">За місяць</button>
+                        <button class="filter-btn active" id="btn-filter-semester">За навчальний рік</button>
+                    </div>
+
+                    <!-- Роздільник -->
+                    <div class="filter-divider"><span>або</span></div>
+
+                    <!-- Кастомний вибір дат -->
+                    <div class="custom-date-inputs">
+                        <div class="date-input-group">
+                            <label for="filter-start-date">Від</label>
+                            <input type="date" id="filter-start-date">
+                        </div>
+                        <div class="date-input-group">
+                            <label for="filter-end-date">До</label>
+                            <input type="date" id="filter-end-date">
+                        </div>
+                    </div>
+                    <button class="show-btn full-width" id="btn-filter-show">Показати</button>
+                </div>
+
+                <!-- Картка 3: Заявка на пояснення пропуску (права) -->
+                <div class="glass-card card-absence-action">
+                    <!-- Іконка -->
+                    <div class="absence-action-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+
+                    <h3 class="absence-action-title">Плануєте бути відсутні?</h3>
+                    <p class="absence-action-desc">
+                        Подайте заяву про пропуск заздалегідь — викладач отримає повідомлення та зможе врахувати причину.
+                    </p>
+
+                    <!-- Кнопка переходу на сторінку форми -->
+                    <a href="absence_form.html" class="btn-explain-absence" id="btn-explain-absence">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        Пояснити пропуск
+                    </a>
+                </div>
+            </div>
+
+            <!-- ====== КАРТКА АНАЛІТИЧНОГО ГРАФІКА (повна ширина) ====== -->
+            <div class="glass-card card-attendance-chart">
+                <h3 class="card-label">Аналітичний графік відвідуваності</h3>
+                <div class="chart-wrapper">
+                    <canvas id="attendance-chart" aria-label="Лінійний графік відвідуваності за обраний період"></canvas>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- ====== ПІДВАЛ ====== -->
+        <footer class="main-footer">
+            <p>&copy; 2026 Київський фаховий коледж зв'язку. Дипломний проект студента КСМ.</p>
+        </footer>
+    </div>
+
+    <!-- Підключення скриптів -->
+    <script src="static/js/main.js"></script>
+    <script src="static/js/attendance.js"></script>
+</body>
+</html>

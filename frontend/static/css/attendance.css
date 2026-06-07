@@ -1,0 +1,444 @@
+/* -*- coding: utf-8 -*- */
+/* attendance.css */
+/* Стилі сторінки відвідуваності: 3-колонковий верхній рядок, картка графіка. */
+/* Усі коментарі написані українською мовою. */
+
+/* ============================================================
+   ЗАГАЛЬНИЙ КОНТЕЙНЕР СТОРІНКИ
+   ============================================================ */
+
+.attendance-top-row {
+    display: grid;
+    /* Три рівні колонки для верхнього блоку */
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+    align-items: stretch;
+}
+
+/* ============================================================
+   СПІЛЬНІ СТИЛІ ДЛЯ ВСІХ КАРТОК (glass-card)
+   ============================================================ */
+
+.glass-card {
+    background-color: var(--clr-card-bg);
+    border: 1px solid rgba(12, 131, 196, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 28px rgba(12, 131, 196, 0.09);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    box-shadow: 0 12px 34px rgba(12, 131, 196, 0.14);
+    transform: translateY(-2px);
+}
+
+/* Спільний підпис-заголовок у картках */
+.card-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--clr-blue);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid rgba(12, 131, 196, 0.1);
+}
+
+/* ============================================================
+   КАРТКА 1: СТАТИСТИКА ПРИСУТНОСТІ
+   ============================================================ */
+
+.card-stats-summary {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Великий блок відсотка */
+.presence-big {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    justify-content: center;
+    padding: 0.75rem 0 1.25rem;
+}
+
+.presence-pct {
+    font-size: 4rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--clr-blue);
+    transition: color 0.4s ease;
+    letter-spacing: -2px;
+}
+
+.presence-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--clr-grey);
+    margin-top: 0.4rem;
+}
+
+/* Рядок з двома лічильниками пропусків */
+.absences-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border-top: 1px solid rgba(12, 131, 196, 0.1);
+    padding-top: 1.25rem;
+    margin-top: auto;
+}
+
+.absence-counter {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+}
+
+.absence-divider {
+    width: 1px;
+    height: 44px;
+    background-color: rgba(12, 131, 196, 0.12);
+    margin: 0 0.5rem;
+    flex-shrink: 0;
+}
+
+.absence-num {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    line-height: 1;
+}
+
+.absence-desc {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--clr-grey);
+    line-height: 1.3;
+}
+
+/* ============================================================
+   КАРТКА 2: ВИБІР ДАТИ / ФІЛЬТР
+   ============================================================ */
+
+.card-date-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Кнопки швидкого вибору */
+.quick-filters {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 1.25rem;
+}
+
+.filter-btn {
+    flex: 1;
+    background: rgba(12, 131, 196, 0.04);
+    border: 1.5px solid rgba(12, 131, 196, 0.15);
+    color: var(--clr-indigo);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.filter-btn:hover {
+    background: rgba(12, 131, 196, 0.1);
+    border-color: var(--clr-blue);
+}
+
+.filter-btn.active {
+    background: var(--clr-blue);
+    color: #fff;
+    border-color: var(--clr-blue);
+    box-shadow: 0 4px 14px rgba(12, 131, 196, 0.3);
+}
+
+/* Роздільник «або» між кнопками і полями дат */
+.filter-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--clr-grey);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.filter-divider::before,
+.filter-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(12, 131, 196, 0.12);
+}
+
+/* Поля вводу дат */
+.custom-date-inputs {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.date-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.date-input-group label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--clr-grey);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.date-input-group input[type="date"] {
+    background: var(--clr-white);
+    border: 1.5px solid rgba(12, 131, 196, 0.2);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.65rem;
+    font-family: var(--font-main);
+    font-size: 0.88rem;
+    color: var(--clr-dark);
+    outline: none;
+    width: 100%;
+    transition: var(--transition);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.date-input-group input[type="date"]:focus {
+    border-color: var(--clr-blue);
+    box-shadow: 0 0 0 3px rgba(12, 131, 196, 0.12);
+}
+
+/* Кнопка «Показати» (повна ширина) */
+.show-btn.full-width {
+    width: 100%;
+    background: var(--clr-blue);
+    border: none;
+    color: #fff;
+    border-radius: var(--radius-md);
+    padding: 0.65rem 1rem;
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 14px rgba(12, 131, 196, 0.25);
+    letter-spacing: 0.02em;
+    margin-top: auto;
+}
+
+.show-btn.full-width:hover {
+    background: #0b72ab;
+    box-shadow: 0 6px 18px rgba(12, 131, 196, 0.35);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   КАРТКА 3: ЗАЯВКА НА ПОЯСНЕННЯ ПРОПУСКУ
+   ============================================================ */
+
+.card-absence-action {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    gap: 0;
+    /* М'який градієнтний фон для виразності */
+    background: linear-gradient(145deg, #ffffff 0%, #eef7ff 100%);
+    border-color: rgba(12, 131, 196, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Декоративне коло-фон за іконкою */
+.card-absence-action::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(12, 131, 196, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+/* SVG-іконка документа */
+.absence-action-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: rgba(12, 131, 196, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-blue);
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.absence-action-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.absence-action-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    margin-bottom: 0.65rem;
+    line-height: 1.3;
+}
+
+.absence-action-desc {
+    font-size: 0.84rem;
+    color: var(--clr-grey);
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+/* CTA-кнопка переходу на форму пояснення */
+.btn-explain-absence {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--clr-indigo);
+    color: #fff;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    padding: 0.7rem 1.4rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: var(--transition);
+    box-shadow: 0 6px 18px rgba(33, 24, 125, 0.28);
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-explain-absence svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.btn-explain-absence:hover {
+    background: #1a1265;
+    box-shadow: 0 8px 22px rgba(33, 24, 125, 0.38);
+    transform: translateY(-2px);
+}
+
+.btn-explain-absence:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 12px rgba(33, 24, 125, 0.3);
+}
+
+/* ============================================================
+   КАРТКА ГРАФІКА (повна ширина)
+   ============================================================ */
+
+
+
+.chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 290px; /* Фіксована висота для коректного рендеру Chart.js */
+    margin-top: 1.25rem;
+}
+
+.chart-wrapper canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ============================================================
+   АДАПТИВНІСТЬ
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .attendance-top-row {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+    }
+
+    /* Картка «пояснення» займає обидві колонки в нижньому рядку */
+    .card-absence-action {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+
+    .absence-action-icon {
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+
+    .btn-explain-absence {
+        width: auto;
+        align-self: flex-end;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .attendance-top-row {
+        grid-template-columns: 1fr;
+    }
+
+    .card-absence-action {
+        grid-column: 1;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .btn-explain-absence {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .chart-wrapper {
+        height: 220px;
+    }
+
+    .presence-pct {
+        font-size: 3.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .custom-date-inputs {
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,664 @@
+/* -*- coding: utf-8 -*- */
+/* absence_form.css */
+/* Стилі сторінки форми пояснення пропуску. */
+/* Усі коментарі написані українською мовою. */
+
+/* ============================================================
+   КНОПКА ПОВЕРНЕННЯ НАЗАД
+   ============================================================ */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    transition: var(--transition);
+    letter-spacing: 0.02em;
+}
+
+.back-link svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    transition: transform 0.25s ease;
+}
+
+.back-link:hover {
+    color: #fff;
+    gap: 0.6rem;
+}
+
+.back-link:hover svg {
+    transform: translateX(-3px);
+}
+
+/* ============================================================
+   ДВОКОЛОНКОВИЙ МАКЕТ СТОРІНКИ
+   ============================================================ */
+
+.absence-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.75rem;
+    align-items: start;
+}
+
+/* ============================================================
+   СПІЛЬНІ СТИЛІ ДЛЯ ВСІХ КАРТОК (glass-card)
+   ============================================================ */
+
+.glass-card {
+    background-color: rgba(18, 34, 59, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+.glass-card:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   ОСНОВНА КАРТКА ФОРМИ (ліва колонка)
+   ============================================================ */
+
+.form-card {
+    padding: 2.5rem;
+}
+
+/* Шапка картки: іконка + заголовок + підзаголовок */
+.form-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 2px solid rgba(12, 131, 196, 0.1);
+}
+
+.form-card-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-card-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: #fff;
+}
+
+.form-card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+}
+
+.form-card-subtitle {
+    font-size: 0.88rem;
+    color: #f8f9fa !important;
+    line-height: 1.55;
+}
+
+/* ============================================================
+   СТИЛІ ЕЛЕМЕНТІВ ФОРМИ
+   ============================================================ */
+
+.absence-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+/* Група: label + input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Підпис поля */
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    letter-spacing: 0.02em;
+}
+
+.form-label svg {
+    width: 15px;
+    height: 15px;
+    stroke: #ffffff;
+    flex-shrink: 0;
+}
+
+/* Зірочка обов'язкового поля */
+.required-mark {
+    color: #e53e3e;
+    margin-left: 2px;
+}
+
+/* Підказка під полем */
+.form-hint {
+    font-size: 0.78rem;
+    color: #e2e8f0 !important;
+    line-height: 1.4;
+}
+
+/* Базовий стиль для полів вводу та select */
+.form-input,
+.form-select,
+.form-textarea {
+    background: #f8fbff;
+    border: 1.5px solid rgba(12, 131, 196, 0.2);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    color: var(--clr-dark);
+    outline: none;
+    width: 100%;
+    transition: var(--transition);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: var(--clr-blue);
+    background: #fff;
+    box-shadow:
+        inset 0 1px 3px rgba(0, 0, 0, 0.02),
+        0 0 0 4px rgba(12, 131, 196, 0.1);
+}
+
+.form-input:hover,
+.form-select:hover,
+.form-textarea:hover {
+    border-color: rgba(12, 131, 196, 0.4);
+}
+
+/* Textarea */
+.form-textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.textarea-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.char-counter {
+    font-size: 0.78rem;
+    color: #f3f4f6;
+    font-weight: 600;
+}
+
+/* Обгортка для кастомного select */
+.select-wrapper {
+    position: relative;
+}
+
+.form-select {
+    /* Прибираємо стандартну стрілку браузера */
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.5rem;
+    cursor: pointer;
+}
+
+/* Кастомна стрілка для select */
+.select-arrow {
+    position: absolute;
+    right: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    stroke: var(--clr-grey);
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.select-wrapper:focus-within .select-arrow {
+    stroke: var(--clr-blue);
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* ============================================================
+   ЗОНА ЗАВАНТАЖЕННЯ ФАЙЛУ (drag & drop styled)
+   ============================================================ */
+
+.file-drop-zone {
+    display: block;
+    border: 2px dashed rgba(12, 131, 196, 0.3);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: rgba(12, 131, 196, 0.02);
+}
+
+.file-drop-zone:hover {
+    border-color: var(--clr-blue);
+    background: rgba(12, 131, 196, 0.05);
+}
+
+.file-input-hidden {
+    /* Прихований input, клік передається через label */
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.file-drop-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-drop-icon {
+    width: 42px;
+    height: 42px;
+    stroke: #ffffff;
+    opacity: 0.85;
+}
+
+.file-drop-text {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff !important;
+}
+
+.file-drop-hint {
+    font-size: 0.8rem;
+    color: #e2e8f0 !important;
+}
+
+/* Стан після вибору файлу */
+.file-drop-zone.has-file {
+    border-color: #38a169;
+    background: rgba(56, 161, 105, 0.04);
+}
+
+.file-drop-zone.has-file .file-drop-icon {
+    stroke: #38a169;
+    opacity: 1;
+}
+
+.file-drop-zone.has-file .file-drop-text {
+    color: #276749;
+}
+
+/* ============================================================
+   РОЗДІЛЬНИК ТА КНОПКИ ДІЙ
+   ============================================================ */
+
+.form-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0.25rem 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Кнопка «Скасувати» */
+.btn-cancel {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-cancel:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Кнопка «Відправити» */
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--clr-indigo) 0%, var(--clr-blue) 100%);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 6px 18px rgba(33, 24, 125, 0.3);
+    letter-spacing: 0.02em;
+}
+
+.btn-submit svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 8px 22px rgba(33, 24, 125, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ============================================================
+   БОКОВА ПАНЕЛЬ (права колонка)
+   ============================================================ */
+
+.form-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    position: sticky;
+    top: 1.5rem; /* Фіксується при прокрутці */
+}
+
+.sidebar-card {
+    padding: 1.5rem;
+}
+
+.sidebar-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin-bottom: 1.1rem;
+}
+
+.sidebar-card-title svg {
+    width: 17px;
+    height: 17px;
+    stroke: #ffffff;
+    flex-shrink: 0;
+}
+
+/* Список «Як це працює» */
+.how-it-works-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.how-it-works-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.87rem;
+    color: #f8f9fa !important;
+    line-height: 1.45;
+}
+
+.step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--clr-indigo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Список допустимих документів */
+.docs-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.docs-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.86rem;
+    color: #ffffff;
+}
+
+/* Бейджі форматів файлів */
+.doc-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.doc-badge.pdf {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.doc-badge.img {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.doc-badge.doc {
+    background: #bee3f8;
+    color: #1a365d;
+}
+
+.sidebar-note {
+    font-size: 0.8rem;
+    color: #f3f4f6;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Контактна картка */
+.sidebar-contact {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.contact-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.4rem;
+}
+
+.contact-info {
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   МОДАЛЬНЕ ВІКНО УСПІШНОГО НАДСИЛАННЯ
+   ============================================================ */
+
+.success-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 43, 76, 0.65);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.success-modal-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-modal {
+    background: #fff;
+    border-radius: var(--radius-lg);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transform: scale(0.9) translateY(20px);
+    transition: var(--transition);
+}
+
+.success-modal-overlay.show .success-modal {
+    transform: scale(1) translateY(0);
+}
+
+.success-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38a169, #48bb78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 20px rgba(56, 161, 105, 0.35);
+}
+
+.success-icon svg {
+    width: 36px;
+    height: 36px;
+    stroke: #fff;
+    stroke-width: 2.5;
+}
+
+.success-modal h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    margin-bottom: 0.75rem;
+}
+
+.success-modal p {
+    font-size: 0.92rem;
+    color: var(--clr-grey);
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+}
+
+.btn-modal-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 2rem;
+    background: var(--clr-blue);
+    color: #fff;
+    border-radius: var(--radius-md);
+    font-family: var(--font-main);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(12, 131, 196, 0.3);
+    transition: var(--transition);
+}
+
+.btn-modal-back:hover {
+    background: #0b72ab;
+    box-shadow: 0 8px 20px rgba(12, 131, 196, 0.4);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   АДАПТИВНІСТЬ
+   ============================================================ */
+
+@media (max-width: 1024px) {
+    .absence-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-card {
+        padding: 1.5rem;
+    }
+
+    .form-card-header {
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+        justify-content: center;
+    }
+}

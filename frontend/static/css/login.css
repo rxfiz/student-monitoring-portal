@@ -1,0 +1,279 @@
+/* -*- coding: utf-8 -*- */
+/* login.css */
+/* Стилі для сторінки входу (авторизації). Усі коментарі написані українською мовою. */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.login-card {
+    background-color: var(--clr-card-bg);
+    border: 1px solid var(--clr-card-border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    box-shadow: 0 15px 35px var(--clr-shadow);
+    color: var(--clr-text-secondary);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-logo-circle {
+    width: 65px;
+    height: 65px;
+    border-radius: var(--radius-full);
+    border: 2.5px solid var(--clr-light-blue);
+    background-color: rgba(53, 153, 206, 0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--clr-indigo);
+    margin: 0 auto 1rem;
+    box-shadow: 0 4px 12px rgba(12, 131, 196, 0.15);
+}
+
+.login-logo-circle svg {
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
+}
+
+.login-header h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--clr-indigo);
+    margin-bottom: 0.5rem;
+}
+
+.login-header p {
+    font-size: 0.9rem;
+    color: var(--clr-grey);
+    line-height: 1.4;
+}
+
+/* Блок помилки */
+.login-error-box {
+    background-color: #fff5f5;
+    border: 1px solid #fed7d7;
+    border-left: 4px solid #e53e3e;
+    color: #c53030;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: shake 0.4s ease;
+}
+
+/* Групи форми */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-indigo);
+}
+
+.input-container {
+    position: relative;
+    width: 100%;
+}
+
+.input-container input {
+    width: 100%;
+    padding: 12px 16px 12px 46px;
+    border: 1px solid var(--clr-card-border);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: var(--font-main);
+    color: var(--clr-text-primary);
+    background-color: #ffffff;
+    transition: var(--transition);
+}
+
+.input-container input:focus {
+    outline: none;
+    border-color: var(--clr-light-blue);
+    box-shadow: 0 0 0 3px rgba(53, 153, 206, 0.15);
+    background-color: #ffffff;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--clr-light-blue);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.input-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.field-hint {
+    font-size: 0.75rem;
+    color: var(--clr-grey);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+/* Чекбокс показу пароля */
+.form-options {
+    margin-bottom: 2rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 28px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--clr-text-secondary);
+    user-select: none;
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 18px;
+    width: 18px;
+    background-color: #f7fafc;
+    border: 1.5px solid var(--clr-card-border);
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #edf2f7;
+    border-color: var(--clr-light-blue);
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: var(--clr-indigo);
+    border-color: var(--clr-indigo);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 8px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Кнопка входу */
+.btn-login {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-indigo);
+    color: var(--clr-white);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    box-shadow: 0 4px 12px rgba(33, 24, 125, 0.2);
+}
+
+.btn-login:hover {
+    background-color: var(--clr-light-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(53, 153, 206, 0.35);
+}
+
+.btn-login:active {
+    transform: translateY(0);
+}
+
+.btn-arrow {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+    transition: var(--transition);
+}
+
+.btn-login:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+.login-footer {
+    text-align: center;
+}
+
+.login-footer p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Анімації */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
